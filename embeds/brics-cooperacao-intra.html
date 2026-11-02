@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cooperação intra-BRICS nas declarações de líderes, 2024 a 2026</title>
+<style>
+  :root{
+    --bordo:#800020; --bordo2:#9E3448; --ocre:#C6972F; --ocre-l:#F0DFA8; --off:#F7F3EF;
+    --ink:#1C1512; --taupe:#6E6055; --cinza:#4A4340; --linha:#E4DCD3;
+    --p:#0ca30c; --e:#fab219; --f:#d03b3b; --n:#d9d8d3;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#fff;color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+  .wrap{width:1080px;margin:0 auto;padding:48px 56px 40px;background:#fff}
+  .kicker{font-size:13px;letter-spacing:.14em;color:var(--bordo);font-weight:700;text-transform:uppercase}
+  h1{font-size:36px;line-height:1.1;margin:10px 0 8px;font-weight:700}
+  .sub{font-size:17px;color:var(--taupe);margin:0 0 28px;max-width:900px;line-height:1.4}
+
+  /* ----- stat row ----- */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:34px}
+  .stat{background:var(--off);padding:18px 20px 16px;border-radius:10px;opacity:0;transform:translateY(14px)}
+  .stat .num{font-size:40px;font-weight:700;color:var(--bordo);line-height:1;white-space:nowrap}
+  .stat .num small{font-size:22px;color:var(--taupe);font-weight:400}
+  .stat .lab{font-size:13px;color:var(--cinza);margin-top:8px;line-height:1.35}
+
+  /* ----- ledger ----- */
+  .section{font-size:12px;letter-spacing:.12em;color:var(--taupe);font-weight:700;text-transform:uppercase;margin:22px 0 6px}
+  .hdr{margin-top:6px;display:grid;grid-template-columns:270px 1fr 1fr 140px;gap:14px;font-size:12.5px;color:var(--taupe);padding:0 0 6px;border-bottom:1px solid var(--linha);margin-bottom:6px}
+  .hdr div:nth-child(n+2){text-align:center;line-height:1.3}
+  .row{display:grid;grid-template-columns:270px 1fr 1fr 140px;gap:14px;align-items:center;padding:7px 0;opacity:0;transform:translateX(-10px)}
+  .row .name{font-size:14.5px;line-height:1.25}
+  .row>*{min-width:0}
+  .chip{min-width:0}
+  .chip{height:34px;border-radius:7px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;font-size:13px;font-weight:700;color:#fff;transform:scaleX(0);transform-origin:left center;opacity:0}
+  .chip span{white-space:nowrap}
+  .chip i{font-style:italic;font-weight:400;font-size:11.5px;opacity:.95;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
+  .chip.P{background:var(--p)} .chip.E{background:var(--e);color:var(--ink)} .chip.F{background:var(--f)}
+  .chip.N{background:#fff;border:1.3px solid var(--n);color:#8a8a85;justify-content:center;font-weight:600}
+  .chip.bal{justify-content:center}
+
+  /* ----- pattern ----- */
+  .pattern{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
+  .pat{background:var(--off);border-radius:10px;padding:16px 18px;opacity:0;transform:translateY(14px)}
+  .pat .t{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:700}
+  .pat .dot{width:16px;height:16px;border-radius:50%}
+  .pat p{font-size:13px;color:var(--cinza);line-height:1.4;margin:8px 0 0}
+  .foot{margin-top:26px;font-size:11.5px;color:var(--taupe);line-height:1.4;border-top:1px solid var(--linha);padding-top:12px;display:flex;justify-content:space-between;gap:20px}
+  .legend{display:flex;gap:18px;font-size:12px;color:var(--cinza);margin:0 0 14px}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .legend .lp::before{background:var(--p)} .legend .le::before{background:var(--e)} .legend .lf::before{background:var(--f)} .legend .ln::before{background:#fff;border:1px solid var(--n)}
+
+  .controls{position:fixed;right:18px;bottom:18px;display:flex;gap:8px}
+  .controls button{background:var(--bordo);color:#fff;border:0;border-radius:6px;padding:8px 14px;font-size:13px;cursor:pointer;font-family:inherit}
+  @media print{.controls{display:none}}
+
+  /* animations */
+  .in .stat{animation:up .6s ease forwards}
+  .in .row{animation:slide .5s ease forwards}
+  .in .chip{animation:grow .55s cubic-bezier(.2,.8,.2,1) forwards}
+  .in .pat{animation:up .6s ease forwards}
+  @keyframes up{to{opacity:1;transform:none}}
+  @keyframes slide{to{opacity:1;transform:none}}
+  @keyframes grow{to{opacity:1;transform:scaleX(1)}}
+  .reduced *{animation-duration:0s !important;animation-delay:0s !important}
+</style>
+</head>
+<body>
+<div class="wrap" id="wrap">
+  <div class="kicker">Declaração de Nova Délhi · 12 de setembro de 2026</div>
+  <h1>Cooperação intra-BRICS nas declarações de líderes: rastreamento declaratório de compromissos</h1>
+  <p class="sub">O que mudou em cada mecanismo entre Kazan (2024), Rio de Janeiro (2025) e Nova Délhi (2026), comparando parágrafo a parágrafo o texto de cada declaração com o da anterior. O grupo nomeia mais e se obriga menos.</p>
+
+  <div class="stats">
+    <div class="stat" style="animation-delay:.1s"><div class="num">90 <small>→</small> 163</div><div class="lab">entidades nomeadas com o prefixo BRICS, de Pequim (2022) a Nova Délhi (2026)</div></div>
+    <div class="stat" style="animation-delay:.3s"><div class="num">25 <small>→</small> 71</div><div class="lab">ocorrências de “we welcome”, verbo de registro, 2022 a 2026</div></div>
+    <div class="stat" style="animation-delay:.5s"><div class="num">9 <small>→</small> 2</div><div class="lab">ocorrências de “we commit”, verbo de compromisso, de Kazan a Nova Délhi</div></div>
+    <div class="stat" style="animation-delay:.7s"><div class="num">1 <small>→</small> 13</div><div class="lab">ocorrências de “voluntary”, qualificador de reserva, 2022 a 2026</div></div>
+  </div>
+
+  <div class="legend"><span class="lp">Progresso · passo operacional novo</span><span class="le">Estagnação · mesma fórmula ou passo adiado</span><span class="lf">Enfraquecimento · supressão ou rebaixamento</span><span class="ln">sem menção</span></div>
+  <div class="hdr"><div>Mecanismo</div><div>Rio de Janeiro 2025<br>em relação a Kazan 2024</div><div>Nova Délhi 2026<br>em relação ao Rio 2025</div><div>Balanço<br>2024 → 2026</div></div>
+  <div id="ledger"></div>
+
+  <div class="pattern">
+    <div class="pat" id="pat1"><div class="t"><span class="dot" style="background:var(--p)"></span>Avança</div><p>o que mitiga risco e facilita transações dentro da arquitetura existente: garantias, banco, aduana, centro industrial com a UNIDO.</p></div>
+    <div class="pat" id="pat2"><div class="t"><span class="dot" style="background:var(--e)"></span>Estagna</div><p>o que exige capital, tratado ou infraestrutura própria: pagamentos, CRA, bolsa de grãos, plataforma de investimento, Estratégia 2030, Conselho Espacial.</p></div>
+    <div class="pat" id="pat3"><div class="t"><span class="dot" style="background:var(--f)"></span>Recua</div><p>o que foi desenhado como infraestrutura paralela ao sistema do dólar: BRICS Clear e a companhia de resseguro, rebaixados a diálogo técnico e a centro voluntário.</p></div>
+  </div>
+
+  <div class="foot">
+    <div>Fonte: declarações de líderes do BRICS (Kazan 2024, Rio de Janeiro 2025, Nova Délhi 2026); contagens sobre os textos em inglês; classificação do autor. Paulo Esteves, BRICS Policy Center, IRI/PUC-Rio.</div>
+    <div style="white-space:nowrap">Texto completo: “A cúpula de Nova Délhi e o BRICS ampliado”</div>
+  </div>
+</div>
+<div class="controls"><button id="replay">Repetir animação</button></div>
+
+<script>
+const G = [
+ ["Clube financeiro", [
+  ["Garantias Multilaterais (BMG)", ["P","criada como piloto no NDB"], ["P","transações-piloto"], "P"],
+  ["Novo Banco de Desenvolvimento", ["P","expansão de membros"], ["P","portal; adesões céleres"], "P"],
+  ["Pagamentos transfronteiriços (BPTF)", ["P","relatório técnico"], ["E","“continuar discussões”"], "E"],
+  ["CRA (tratado revisado, novos membros)", ["P","consenso técnico"], ["E","emendas ainda futuras"], "E"],
+  ["Bolsa de Grãos", ["E","“elaboração continuada”"], ["E","mesma fórmula"], "E"],
+  ["BRICS Clear (liquidação e depósito)", ["F","perde o nome"], ["F","só “diálogo”"], "F"],
+  ["Resseguradora → centro voluntário", ["E","menção genérica"], ["F","rebaixada"], "F"],
+  ["Plataforma de investimento (NIP)", ["E","“nível técnico”"], ["E","“nível técnico”; diretrizes"], "E"],
+ ]],
+ ["Trilha econômica e aduaneira", [
+  ["Estratégia de Parceria Econômica 2030", ["P","mandato de conclusão"], ["E","não concluída"], "E"],
+  ["Acordo aduaneiro de assistência mútua", ["E","sem destaque"], ["P","assinatura por “membros prontos”"], "P"],
+  ["Operação aduaneira conjunta / AEO", ["N",""], ["P","1ª operação; anual"], "P"],
+ ]],
+ ["Setorial e institucional", [
+  ["Centro de Competências Industriais (UNIDO)", ["N",""], ["P","operacionalizado"], "P"],
+  ["Constelação de satélites (RSSC)", ["N",""], ["P","emenda p/ novas agências"], "P"],
+  ["Conselho Espacial", ["P","aprovado “em princípio”"], ["E","redação dos ToR"], "E"],
+  ["Regras de adesão e desenv. institucional", ["P","parceiros nomeados"], ["E","apenas inventário de MoUs"], "E"],
+ ]],
+];
+const L = {P:"▲ Progresso", E:"■ Estagnação", F:"▼ Enfraquecimento", N:"· sem menção"};
+function chip(c, note, delay, bal){
+  const d=document.createElement('div'); d.className='chip '+c[0]+(bal?' bal':'');
+  d.style.animationDelay=delay+'s';
+  d.innerHTML = c[0]==='N' ? L.N : `<span>${L[c[0]]}</span>${note?`<i>${note}</i>`:''}`;
+  return d;
+}
+function build(){
+  const led=document.getElementById('ledger'); led.innerHTML='';
+  let t=1.0, i=0;
+  for(const [g, items] of G){
+    const s=document.createElement('div'); s.className='section'; s.textContent=g; led.appendChild(s);
+    for(const [name,c25,c26,bal] of items){
+      const r=document.createElement('div'); r.className='row'; r.style.animationDelay=t+'s';
+      const n=document.createElement('div'); n.className='name'; n.textContent=name; r.appendChild(n);
+      r.appendChild(chip(c25,c25[1],t+0.15));
+      r.appendChild(chip(c26,c26[1],t+0.55));
+      r.appendChild(chip([bal],'',t+0.95,true));
+      led.appendChild(r); t+=0.42; i++;
+    }
+  }
+  ['pat1','pat2','pat3'].forEach((id,k)=>{document.getElementById(id).style.animationDelay=(t+0.5+k*0.3)+'s'});
+  return t+1.6;
+}
+function play(){
+  const w=document.getElementById('wrap'); w.classList.remove('in'); build();
+  void w.offsetWidth; w.classList.add('in');
+}
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.body.classList.add('reduced');
+document.getElementById('replay').addEventListener('click', play);
+play();
+</script>
+</body>
+</html>
